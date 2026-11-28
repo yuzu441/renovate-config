@@ -1,0 +1,19 @@
+{
+  "description": "Go configuration",
+  "extends": ["security:gomodIndirectSecurityUpdates"],
+  "postUpdateOptions": ["gomodTidyE", "gomodUpdateImportPaths"],
+  "packageRules": [
+    {
+      "description": "Only propose updates compatible with the go directive",
+      "matchManagers": ["gomod"],
+      "constraintsFiltering": "strict"
+    },
+    {
+      "description": "Bump the go directive in go.mod",
+      "matchManagers": ["gomod"],
+      "matchDepNames": ["go"],
+      "matchDepTypes": ["golang"],
+      "rangeStrategy": "bump"
+    }
+  ]
+}
