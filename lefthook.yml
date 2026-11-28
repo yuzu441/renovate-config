@@ -1,0 +1,13 @@
+glob_matcher: doublestar
+
+pre-commit:
+  parallel: false
+  jobs:
+    - name: json
+      glob: "**/*.{json,jsonc}"
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern --write {staged_files}
+      stage_fixed: true
+    - name: markdown
+      glob: "**/*.md"
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern --write {staged_files}
+      stage_fixed: true
