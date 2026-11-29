@@ -1,0 +1,11 @@
+{
+  "description": "Python (uv) configuration",
+  "lockFileMaintenance": { "enabled": true },
+  "packageRules": [
+    {
+      "description": "Only propose updates compatible with requires-python",
+      "matchManagers": ["pep621"],
+      "constraintsFiltering": "strict"
+    }
+  ]
+}
