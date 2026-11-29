@@ -9,6 +9,7 @@ Shared Renovate presets.
 | `default.json`              | `local>yuzu441/renovate-config`                       | 全リポジトリ共通の設定      |
 | `languages/typescript.json` | `local>yuzu441/renovate-config//languages/typescript` | TypeScript / npm 向けの設定 |
 | `languages/go.json`         | `local>yuzu441/renovate-config//languages/go`         | Go / gomod 向けの設定       |
+| `languages/python.json`     | `local>yuzu441/renovate-config//languages/python`     | Python / uv 向けの設定      |
 
 ## 使い方
 
@@ -47,6 +48,18 @@ Shared Renovate presets.
 }
 ```
 
+### Python のリポジトリ
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>yuzu441/renovate-config",
+    "local>yuzu441/renovate-config//languages/python"
+  ]
+}
+```
+
 ### リポジトリ固有の上書き
 
 リポジトリの `renovate.json` に書いた設定は、プリセットの値より優先される。プリセットの値に結合されるのは、Renovate がオプション定義で `mergeable: true` としているもの（`packageRules` など）だけで、それ以外のオプションは配列でも、リポジトリ側の値がプリセットの値を置き換える（`ignorePaths` など）。
@@ -66,5 +79,5 @@ Shared Renovate presets.
 ## 設定の検証
 
 ```sh
-npx --yes --package renovate -- renovate-config-validator default.json languages/typescript.json languages/go.json
+npx --yes --package renovate -- renovate-config-validator default.json languages/typescript.json languages/go.json languages/python.json
 ```
